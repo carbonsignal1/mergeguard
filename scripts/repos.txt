@@ -1,0 +1,69 @@
+# Repositories the CI collector watches: one owner/repo per line, '#' starts a comment.
+# All are active public Python projects that run pytest on GitHub Actions.
+# Checked on 17 Nov 2026: each exists and has .github/workflows.
+
+# Web frameworks and HTTP
+psf/requests
+pallets/flask
+pallets/click
+pallets/jinja
+pallets/werkzeug
+pallets/quart
+encode/httpx
+encode/starlette
+encode/uvicorn
+fastapi/fastapi
+fastapi/sqlmodel
+aio-libs/aiohttp
+urllib3/urllib3
+httpie/cli
+
+# Testing tools
+pytest-dev/pytest
+pytest-dev/pluggy
+pytest-dev/pytest-xdist
+pytest-dev/pytest-asyncio
+HypothesisWorks/hypothesis
+tox-dev/tox
+
+# Packaging
+pypa/pip
+pypa/setuptools
+pypa/virtualenv
+pypa/hatch
+python-poetry/poetry
+jazzband/pip-tools
+
+# Code quality and type checking
+psf/black
+python/mypy
+pylint-dev/pylint
+PyCQA/flake8
+PyCQA/isort
+
+# Data, validation and serialization
+pydantic/pydantic
+marshmallow-code/marshmallow
+python-attrs/attrs
+
+# Async, distributed and task queues (known for flaky tests: good for flaky labels)
+dask/dask
+dask/distributed
+celery/celery
+celery/kombu
+python-trio/trio
+scrapy/scrapy
+getsentry/sentry-python
+
+# Scientific and interactive
+networkx/networkx
+sympy/sympy
+pymc-devs/pymc
+ipython/ipython
+jupyter-server/jupyter_server
+
+# Terminal, docs and UI
+Textualize/rich
+Textualize/textual
+mkdocs/mkdocs
+sphinx-doc/sphinx
