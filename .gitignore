@@ -1,5 +1,7 @@
 .venv/
-data/
+# Keep raw data, logs and the database local; commit only the preprocessed outputs
+data/*
+!data/processed/
 .env
 __pycache__/
 *.pyc

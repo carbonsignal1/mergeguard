@@ -2,6 +2,22 @@
 
 An ML-powered GitHub App that predicts risky pull requests and automatically diagnoses CI build failures.
 
+## Datasets
+
+| Dataset | Used for | Where |
+|---|---|---|
+| **ApacheJIT** (106,674 commits from 15 Apache projects, labelled buggy/clean; Keshavarz & Nagappan, MSR 2022) | PR risk model | Source: [github.com/hosseinkshvrz/apachejit](https://github.com/hosseinkshvrz/apachejit). Download [`dataset/apachejit_total.csv`](https://github.com/hosseinkshvrz/apachejit/blob/master/dataset/apachejit_total.csv) into `data/raw/apachejit/` |
+| **CI failure logs** (GitHub Actions, collected by `scripts/collect_ci_data.py`) | CI failure classifier | Collected locally into `data/ci.db` and `data/logs/` (not in the repo) |
+
+Preprocessed data (committed in this repo):
+
+| File | Made by | Contents |
+|---|---|---|
+| [`data/processed/commits_risk.xlsx`](data/processed/commits_risk.xlsx) | `notebooks/02_preprocess_commits.ipynb` | ApacheJIT after cleaning, time split, feature selection and log transform (sheets: Read Me, Summary, Features, Commits) |
+| [`data/processed/ci_failures.xlsx`](data/processed/ci_failures.xlsx) | `notebooks/01_preprocess_ci_logs.ipynb` | One clean, labelled row per failed CI job (sheets: Read Me, Summary, Failures) |
+
+The raw files, the collector database and the logs stay out of git (see `.gitignore`).
+
 ## CI log collector (Week 1, P3)
 
 `scripts/collect_ci_data.py` builds the dataset for the CI triage models. For each repo in
