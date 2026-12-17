@@ -1,0 +1,28 @@
+{
+  "inputs": [
+    "la_log",
+    "ld_log",
+    "nf_log",
+    "ns_log",
+    "ndev_log",
+    "age_log",
+    "nuc_log",
+    "aexp_log",
+    "asexp_log",
+    "ent_norm",
+    "fix"
+  ],
+  "threshold_f1": 0.5867535078794038,
+  "level_high": 0.7192026701832975,
+  "level_medium": 0.3843925779157248,
+  "trained_on": "ApacheJIT 2003-2015",
+  "validated_on": "2016",
+  "tested_on": "2017-2018",
+  "test_metrics": {
+    "AUC": 0.865,
+    "F1": 0.646,
+    "precision": 0.572,
+    "recall": 0.743,
+    "Recall@20%effort": 0.591
+  }
+}

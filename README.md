@@ -140,6 +140,30 @@ the notebook keeps those labels (close the file in Excel first).
 time (train 2003-2015, val 2016, test 2017-2018, 2019 left out because its bugs weren't found
 yet), drops correlated features, log-transforms skewed ones and records the scaling values.
 
+## Training the risk model
+
+`notebooks/03_train_risk_model.ipynb` trains the pull request risk model on
+`data/processed/commits_risk.xlsx`. It compares a size rule, logistic regression and LightGBM on
+the same time split (train 2003-2015, val 2016, test 2017-2018), explains predictions with SHAP
+and saves the model to `models/` and the metrics and charts to `results/`.
+
+Test-year results (2017-2018):
+
+| model | AUC | F1 | Recall@20% effort |
+|---|---|---|---|
+| Size rule (no ML) | 0.777 | 0.538 | 0.569 |
+| Logistic regression | 0.848 | 0.625 | 0.584 |
+| **LightGBM** | **0.865** | **0.646** | **0.591** |
+
+```bash
+cd mergeguard
+python3 -m venv .venv
+./.venv/bin/pip install -r requirements.txt
+./.venv/bin/jupyter notebook notebooks/03_train_risk_model.ipynb
+```
+
+On macOS, LightGBM also needs OpenMP: `brew install libomp`.
+
 Read a saved log with:
 
 ```bash

@@ -1,0 +1,7 @@
+model,split,AUC,F1,precision,recall,Recall@20%effort
+Size rule,val,0.767,0.577,0.485,0.711,0.602
+Size rule,test,0.777,0.538,0.418,0.755,0.569
+Logistic regression,val,0.849,0.67,0.649,0.692,0.62
+Logistic regression,test,0.848,0.625,0.564,0.701,0.584
+LightGBM,val,0.87,0.701,0.683,0.721,0.624
+LightGBM,test,0.865,0.646,0.572,0.743,0.591
